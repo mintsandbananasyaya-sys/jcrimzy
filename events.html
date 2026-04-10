@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Events | Jcrimzy's Civilization Experiment</title>
+  <meta name="description" content="Past and upcoming events for Jcrimzy's Civilization Experiment." />
+  <style>
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0f172a;
+      --bg-3: #111827;
+      --text: #e5f3ff;
+      --muted: #9fb2c8;
+      --soft: #c9d9ea;
+      --line: rgba(148, 163, 184, 0.22);
+      --line-bright: rgba(147, 197, 253, 0.35);
+      --blue: #60a5fa;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --gold: #fbbf24;
+      --red: #f87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+      --radius-lg: 28px;
+      --radius-xl: 40px;
+      --container: 1220px;
+      --nav-h: 82px;
+      --grid: rgba(255, 255, 255, 0.035);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.11), transparent 20%),
+        radial-gradient(circle at 70% 70%, rgba(52, 211, 153, 0.08), transparent 18%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 35%, var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      opacity: 0.6;
+    }
+
+    body::after {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.12), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(251, 191, 36, 0.06), transparent 24%),
+        radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.08), transparent 26%);
+      z-index: -3;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin-inline: auto;
+    }
+
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      padding-top: 12px;
+    }
+
+    .topbar {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(7,17,31,0.88), rgba(15,23,42,0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      to { transform: translateX(100%); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      position: relative;
+      flex: 0 0 auto;
+      background:
+        linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(34, 211, 238, 0.14)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 12px 24px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .brand-mark::before {
+      background:
+        linear-gradient(90deg, transparent 0 20%, rgba(255,255,255,0.1) 20% 24%, transparent 24% 100%),
+        linear-gradient(0deg, transparent 0 20%, rgba(255,255,255,0.08) 20% 24%, transparent 24% 100%),
+        linear-gradient(135deg, rgba(34,211,238,0.8), rgba(52,211,153,0.65));
+      clip-path: polygon(18% 18%, 82% 18%, 82% 82%, 18% 82%);
+      opacity: 0.9;
+    }
+
+    .brand-mark::after {
+      inset: auto 9px 9px 9px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.18);
+      filter: blur(4px);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #dce9f8;
+      font-size: 0.94rem;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: rgba(255,255,255,0.05);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 8px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .btn,
+    .btn-ghost,
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 16px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      transition: 0.28s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04111f;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(34, 211, 238, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 36px rgba(34, 211, 238, 0.32);
+    }
+
+    .btn-ghost,
+    .btn-soft {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover,
+    .btn-soft:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-bright);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span,
+    .mobile-toggle::before,
+    .mobile-toggle::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      height: 2px;
+      border-radius: 999px;
+      background: white;
+      transition: 0.25s ease;
+    }
+
+    .mobile-toggle span { top: 22px; }
+    .mobile-toggle::before { top: 15px; }
+    .mobile-toggle::after { top: 29px; }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(40px);
+      opacity: 0.18;
+      z-index: -1;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .floating-orb.orb-1 {
+      width: 180px;
+      height: 180px;
+      background: var(--cyan);
+      top: 120px;
+      left: -50px;
+    }
+
+    .floating-orb.orb-2 {
+      width: 220px;
+      height: 220px;
+      background: var(--violet);
+      bottom: 120px;
+      right: -70px;
+      animation-duration: 18s;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-20px) translateX(0); }
+      to { transform: translateY(25px) translateX(18px); }
+    }
+
+    .section {
+      position: relative;
+      padding: 88px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--line-bright);
+      background: rgba(15, 23, 42, 0.58);
+      border-radius: 999px;
+      color: #d7ebff;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: stretch;
+      padding-top: 34px;
+    }
+
+    .hero-copy {
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)),
+        linear-gradient(135deg, rgba(96,165,250,0.08), rgba(34,211,238,0.05));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-copy::before,
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .hero-copy::before {
+      width: 260px;
+      height: 260px;
+      background: rgba(96,165,250,0.24);
+      top: -80px;
+      right: -50px;
+    }
+
+    .hero-copy::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(34,211,238,0.18);
+      bottom: -80px;
+      left: -40px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.9rem, 7vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      margin-top: 18px;
+      max-width: 10ch;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #f8fbff 0%, #dceeff 28%, #8ad8ff 64%, #9effd8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.04rem;
+      max-width: 66ch;
+      margin-top: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-stat strong {
+      font-size: 1.45rem;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-stat span {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(34,211,238,0.12), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(167,139,250,0.12), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      min-height: 720px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scene {
+      position: relative;
+      height: 400px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #1c3350 0%, #15314f 18%, #17375a 30%, #193753 35%, #122437 55%, #0d1626 100%);
+    }
+
+    .sun {
+      position: absolute;
+      width: 116px;
+      height: 116px;
+      right: 44px;
+      top: 42px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fff1a6, #ffd76d 60%, #ffb347 100%);
+      box-shadow: 0 0 0 8px rgba(255,215,109,0.08), 0 0 60px rgba(255,191,36,0.24);
+      transform: rotate(8deg);
+    }
+
+    .cloud,
+    .cloud::before,
+    .cloud::after {
+      position: absolute;
+      background: rgba(232, 244, 255, 0.88);
+      border-radius: 4px;
+      height: 18px;
+    }
+
+    .cloud {
+      width: 90px;
+      top: 86px;
+      left: 58px;
+      animation: floatCloud 22s linear infinite;
+    }
+
+    .cloud::before { content: ""; width: 26px; left: 10px; top: -12px; }
+    .cloud::after { content: ""; width: 34px; right: 12px; top: -10px; }
+    .cloud.cloud-2 { width: 110px; top: 148px; left: 180px; transform: scale(0.9); animation-duration: 28s; animation-delay: -7s; opacity: 0.78; }
+    .cloud.cloud-3 { width: 76px; top: 58px; left: 310px; transform: scale(0.78); animation-duration: 18s; animation-delay: -4s; opacity: 0.86; }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(32px); }
+      100% { transform: translateX(0); }
+    }
+
+    .terrain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 160px;
+      background: linear-gradient(180deg, #3f7f35 0 28px, #6cb04d 28px 34px, #5e4a2a 34px 100%);
+    }
+
+    .terrain::before {
+      content: "";
+      position: absolute;
+      inset: 34px 0 auto 0;
+      height: 100%;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(0deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+      opacity: 0.28;
+    }
+
+    .arena {
+      position: absolute;
+      left: 50%;
+      bottom: 64px;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 190px;
+      z-index: 2;
+    }
+
+    .arena-floor {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 0;
+      height: 56px;
+      background: linear-gradient(180deg, #9aa8bb, #74849a);
+      clip-path: polygon(4% 100%, 0 18%, 100% 18%, 96% 100%);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.24);
+    }
+
+    .arena-floor::after {
+      content: "HUMANS VS ANTS";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: #eef7ff;
+      white-space: nowrap;
+      text-shadow: 0 0 16px rgba(255,255,255,0.22);
+    }
+
+    .fighter {
+      position: absolute;
+      bottom: 46px;
+      width: 78px;
+      height: 118px;
+      filter: drop-shadow(0 16px 20px rgba(0,0,0,0.26));
+      transition: transform 0.3s ease;
+    }
+
+    .fighter:hover { transform: translateY(-8px); }
+    .fighter.human { left: 46px; }
+    .fighter.ant-swarm { right: 36px; width: 120px; }
+
+    .fighter .head,
+    .fighter .torso,
+    .fighter .arm,
+    .fighter .leg {
+      position: absolute;
+    }
+
+    .fighter.human .head {
+      width: 42px;
+      height: 42px;
+      left: 18px;
+      top: 0;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #7b4c2b 0 30%, #f0c49b 30% 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .fighter.human .head::before,
+    .fighter.human .head::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      width: 7px;
+      height: 7px;
+      background: #111827;
+      border-radius: 2px;
+    }
+
+    .fighter.human .head::before { left: 10px; }
+    .fighter.human .head::after { right: 10px; }
+
+    .fighter.human .torso {
+      width: 34px;
+      height: 40px;
+      left: 22px;
+      top: 42px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #0ea5e9, #2563eb 58%, #1e293b 58%, #1e293b 100%);
+    }
+
+    .fighter.human .arm {
+      width: 14px;
+      height: 40px;
+      top: 44px;
+      border-radius: 5px;
+      background: #deb289;
+    }
+
+    .fighter.human .arm.left-arm { left: 5px; }
+    .fighter.human .arm.right-arm { right: 5px; }
+    .fighter.human .leg {
+      width: 14px;
+      height: 34px;
+      top: 84px;
+      border-radius: 5px;
+      background: #1e40af;
+    }
+
+    .fighter.human .leg.left-leg { left: 22px; }
+    .fighter.human .leg.right-leg { right: 22px; }
+
+    .sword {
+      position: absolute;
+      width: 10px;
+      height: 52px;
+      right: -2px;
+      top: 38px;
+      background: linear-gradient(180deg, #dfe9f7, #8fb4db);
+      border-radius: 4px;
+      transform: rotate(22deg);
+      box-shadow: 0 0 14px rgba(191,219,254,0.22);
+    }
+
+    .sword::before {
+      content: "";
+      position: absolute;
+      left: -9px;
+      right: -9px;
+      bottom: 8px;
+      height: 6px;
+      background: #7c4a28;
+      border-radius: 999px;
+    }
+
+    .ant {
+      position: absolute;
+      width: 34px;
+      height: 20px;
+      background: linear-gradient(180deg, #31150d, #5c2217);
+      border-radius: 16px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .ant::before,
+    .ant::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #4a1b10, #6d2819);
+    }
+
+    .ant::before {
+      width: 14px;
+      height: 14px;
+      left: -8px;
+      top: 3px;
+    }
+
+    .ant::after {
+      width: 16px;
+      height: 16px;
+      right: -10px;
+      top: 2px;
+    }
+
+    .ant.a1 { left: 8px; top: 52px; transform: scale(1.05); }
+    .ant.a2 { left: 42px; top: 76px; transform: scale(0.95); }
+    .ant.a3 { left: 70px; top: 40px; transform: scale(1.15); }
+    .ant.a4 { left: 26px; top: 18px; transform: scale(0.9); }
+    .ant.a5 { left: 78px; top: 88px; transform: scale(0.86); }
+
+    .arena-badges {
+      position: absolute;
+      inset: auto 0 18px 0;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      z-index: 3;
+      flex-wrap: wrap;
+      padding-inline: 16px;
+    }
+
+    .arena-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(7,17,31,0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #dbeafe;
+      font-size: 0.88rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card-body {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .event-panels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-panel {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 108px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(8px);
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .mini-value {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .mini-desc {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-top: 18px;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel h3 {
+      font-size: 1.5rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .quote-box {
+      margin-top: 22px;
+      padding: 18px 18px 18px 20px;
+      border-left: 4px solid var(--cyan);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      color: var(--soft);
+      line-height: 1.8;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 10px;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 7px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), rgba(255,255,255,0.12));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 22px 18px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 3px solid #08111d;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 0 20px rgba(34,211,238,0.3);
+    }
+
+    .timeline-item small {
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .big-event {
+      padding: 26px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .big-event::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -10%;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(18px);
+    }
+
+    .event-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56,189,248,0.25);
+      background: rgba(56,189,248,0.1);
+      color: #d9f2ff;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16,185,129,0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    .big-event h3 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.05em;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-sub {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+      max-width: 70ch;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .event-stat strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .event-stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .cta-banner {
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      background:
+        radial-gradient(circle at top left, rgba(34,211,238,0.12), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(167,139,250,0.12), transparent 20%),
+        linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h3 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 10px;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 70ch;
+    }
+
+    footer {
+      padding: 40px 0 70px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .footer-box {
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+
+    .footer-box h4 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-box p,
+    .footer-box li,
+    .footer-box a {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .footer-box ul {
+      display: grid;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .footer-bottom {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid,
+      .split-section,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        height: auto;
+        min-height: var(--nav-h);
+        flex-wrap: wrap;
+        padding: 14px;
+      }
+
+      .mobile-toggle { display: inline-block; }
+
+      .nav {
+        order: 4;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.32s ease;
+      }
+
+      .topbar.open .nav {
+        max-height: 320px;
+        padding-top: 8px;
+      }
+
+      .nav-actions { margin-left: auto; }
+      .hero-stats,
+      .event-panels,
+      .event-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 72px 0; }
+      .hero-copy, .hero-card, .panel, .big-event, .cta-banner { border-radius: 24px; }
+      .hero-copy { padding: 24px; }
+      .brand-copy span { display: none; }
+      .nav-actions .btn-ghost { display: none; }
+      .scene { height: 330px; }
+      .fighter.human { left: 18px; transform: scale(0.88); }
+      .fighter.ant-swarm { right: 6px; transform: scale(0.86); }
+      .arena-badges { gap: 10px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+
+  <div class="topbar-wrap container">
+    <header class="topbar" id="topbar">
+      <a href="index.html" class="brand" aria-label="Jcrimzy's Civilization Experiment home">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <strong>Jcrimzy's Civilization Experiment</strong>
+          <span>Minecraft geopolitics, history, alliances, and worldbuilding</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html">Home Page</a>
+        <a href="staff.html">Staff Page</a>
+        <a href="events.html" class="active">Past Events</a>
+        <a href="rules.html">Rules</a>
+        <a href="lore.html">Lore</a>
+        <a href="apply.html">Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-ghost" href="#upcoming">Upcoming</a>
+        <a class="btn" href="apply.html">Join Now</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="dot"></span> Events page</div>
+          <h1 class="hero-title"><span class="gradient-text">One event is coming up</span></h1>
+
+          <div class="hero-actions">
+            <a href="#upcoming" class="btn">See Event</a>
+            <a href="index.html" class="btn-soft">Back to Home</a>
+            <a href="apply.html" class="btn-ghost">Apply</a>
+          </div>
+
+          <div class="hero-stats">
+            <article class="hero-stat">
+              <strong>0 Past Events</strong>
+              <span>The server is still building its event history.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>1 Upcoming</strong>
+              <span>The first announced event is ready to be highlighted.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Humans vs Ants</strong>
+              <span>A chaotic survival battle between players and a swarm threat.</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <div class="scene">
+            <div class="sun"></div>
+            <div class="cloud"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+
+            <div class="arena">
+              <div class="fighter human">
+                <div class="head"></div>
+                <div class="torso"></div>
+                <div class="arm left-arm"></div>
+                <div class="arm right-arm"></div>
+                <div class="leg left-leg"></div>
+                <div class="leg right-leg"></div>
+                <div class="sword"></div>
+              </div>
+
+              <div class="fighter ant-swarm">
+                <div class="ant a1"></div>
+                <div class="ant a2"></div>
+                <div class="ant a3"></div>
+                <div class="ant a4"></div>
+                <div class="ant a5"></div>
+              </div>
+
+              <div class="arena-floor"></div>
+            </div>
+
+            <div class="arena-badges">
+              <span class="arena-chip">⚔️ Human defenders</span>
+              <span class="arena-chip">🐜 Ant swarm</span>
+              <span class="arena-chip">🔥 First major event</span>
+            </div>
+
+            <div class="terrain"></div>
+          </div>
+
+          <div class="hero-card-body">
+            <div class="event-panels">
+              <article class="mini-panel">
+                <span class="mini-label">Current state</span>
+                <strong class="mini-value">1 Event Coming Up</strong>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Featured event</span>
+                <strong class="mini-value">Humans vs Ants</strong>
+                <span class="mini-desc">A dramatic server event built around survival, chaos, and pressure from a swarm.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Event vibe</span>
+                <strong class="mini-value">Chaotic Survival</strong>
+                <span class="mini-desc">Fast, tense, and memorable enough to start the event history of the server.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Page purpose</span>
+                <strong class="mini-value">History + Hype</strong>
+                <span class="mini-desc">This page can later store finished events while still promoting upcoming ones.</span>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="upcoming">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Upcoming event</div>
+            <h2 class="title">Humans vs Ants</h2>
+            <p class="subtitle">
+              The first highlighted event on the server throws players into a struggle against a dangerous ant swarm. Even without a long event archive yet, this gives the page something dramatic and memorable to build around.
+            </p>
+          </div>
+        </div>
+
+        <article class="big-event reveal">
+          <span class="event-status"><span class="pulse"></span> 1 event coming up</span>
+          <h3>Humans vs Ants</h3>
+          <p class="event-sub">
+            A wild event built around humans trying to survive, fight back, and hold the line while an overwhelming ant force causes chaos. This is the perfect kind of event to kick off the server’s event history because it is simple, memorable, and instantly sounds fun.
+          </p>
+
+          <div class="event-grid">
+            <div class="event-stat">
+              <strong>Type</strong>
+              <span>Survival Event</span>
+            </div>
+            <div class="event-stat">
+              <strong>Status</strong>
+              <span>Upcoming</span>
+            </div>
+            <div class="event-stat">
+              <strong>Main Threat</strong>
+              <span>Ant Swarm</span>
+            </div>
+            <div class="event-stat">
+              <strong>Theme</strong>
+              <span>Chaos + Defense</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+        <div class="footer-box reveal">
+          <h4>More Pages</h4>
+          <ul>
+            <li><a href="rules.html">Rules</a></li>
+            <li><a href="lore.html">Lore</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+        <div class="footer-box reveal">
+          <h4>Event Summary</h4>
+          <ul>
+            <li>Past events: none yet</li>
+            <li>Upcoming: 1</li>
+            <li>Featured: Humans vs Ants</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom reveal">
+        <span>© 2026 Jcrimzy's Civilization Experiment.</span>
+        <span>Events page upgraded with a much more decorated style.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    const mobileToggle = document.getElementById('mobileToggle');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = topbar.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

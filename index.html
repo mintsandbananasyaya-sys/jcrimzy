@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jcrimzy's Civilization Experiment | Home</title>
+  <meta name="description" content="Official homepage for Jcrimzy's Civilization Experiment Minecraft server. Explore the world, factions, events, lore, staff, and survival stories." />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    /* =========================================================
+       Jcrimzy's Civilization Experiment
+       Single-file Index Page
+       HTML + CSS + JS
+       ========================================================= */
+
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0f172a;
+      --bg-3: #111827;
+      --panel: rgba(15, 23, 42, 0.72);
+      --panel-strong: rgba(15, 23, 42, 0.92);
+      --panel-soft: rgba(30, 41, 59, 0.68);
+      --text: #e5f3ff;
+      --muted: #9fb2c8;
+      --soft: #c9d9ea;
+      --line: rgba(148, 163, 184, 0.22);
+      --line-bright: rgba(147, 197, 253, 0.35);
+      --blue: #60a5fa;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --gold: #fbbf24;
+      --red: #f87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.45);
+      --radius-sm: 12px;
+      --radius: 20px;
+      --radius-lg: 28px;
+      --radius-xl: 40px;
+      --container: 1220px;
+      --nav-h: 82px;
+      --grid: rgba(255, 255, 255, 0.035);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.11), transparent 20%),
+        radial-gradient(circle at 70% 70%, rgba(52, 211, 153, 0.08), transparent 18%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 35%, var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      opacity: 0.6;
+    }
+
+    body::after {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.12), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(251, 191, 36, 0.06), transparent 24%),
+        radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.08), transparent 26%);
+      z-index: -3;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 88px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--line-bright);
+      background: rgba(15, 23, 42, 0.58);
+      border-radius: 999px;
+      color: #d7ebff;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
+    }
+
+    .title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-top: 18px;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      padding-top: 12px;
+    }
+
+    .topbar {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(7,17,31,0.88), rgba(15,23,42,0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      to { transform: translateX(100%); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      position: relative;
+      flex: 0 0 auto;
+      background:
+        linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(34, 211, 238, 0.14)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 12px 24px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .brand-mark::before {
+      background:
+        linear-gradient(90deg, transparent 0 20%, rgba(255,255,255,0.1) 20% 24%, transparent 24% 100%),
+        linear-gradient(0deg, transparent 0 20%, rgba(255,255,255,0.08) 20% 24%, transparent 24% 100%),
+        linear-gradient(135deg, rgba(34,211,238,0.8), rgba(52,211,153,0.65));
+      clip-path: polygon(18% 18%, 82% 18%, 82% 82%, 18% 82%);
+      opacity: 0.9;
+    }
+
+    .brand-mark::after {
+      inset: auto 9px 9px 9px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.18);
+      filter: blur(4px);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #dce9f8;
+      font-size: 0.94rem;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: rgba(255,255,255,0.05);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 8px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .btn,
+    .btn-ghost,
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 16px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      transition: 0.28s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04111f;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(34, 211, 238, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 36px rgba(34, 211, 238, 0.32);
+    }
+
+    .btn-ghost {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover,
+    .btn-soft:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-bright);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .btn-soft {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+      border-color: var(--line);
+      color: var(--soft);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span,
+    .mobile-toggle::before,
+    .mobile-toggle::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      height: 2px;
+      border-radius: 999px;
+      background: white;
+      transition: 0.25s ease;
+    }
+
+    .mobile-toggle span { top: 22px; }
+    .mobile-toggle::before { top: 15px; }
+    .mobile-toggle::after { top: 29px; }
+
+    .hero {
+      padding-top: 46px;
+      overflow: clip;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card {
+      min-height: 100%;
+    }
+
+    .hero-copy {
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)),
+        linear-gradient(135deg, rgba(96,165,250,0.08), rgba(34,211,238,0.05));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-copy::before,
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .hero-copy::before {
+      width: 260px;
+      height: 260px;
+      background: rgba(96,165,250,0.24);
+      top: -80px;
+      right: -50px;
+    }
+
+    .hero-copy::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(34,211,238,0.18);
+      bottom: -80px;
+      left: -40px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 18px;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.035);
+      color: #dbeafe;
+      font-size: 0.9rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-size: clamp(2.7rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      text-wrap: balance;
+      margin-top: 18px;
+      max-width: 12ch;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #f8fbff 0%, #dceeff 28%, #8ad8ff 64%, #9effd8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.04rem;
+      max-width: 68ch;
+      margin-top: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-stat strong {
+      font-size: 1.65rem;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-stat span {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(34,211,238,0.12), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(167,139,250,0.12), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      min-height: 720px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-scene {
+      position: relative;
+      height: 410px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, #1c3350 0%, #15314f 18%, #17375a 30%, #193753 35%, #122437 55%, #0d1626 100%);
+    }
+
+    .sun {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      right: 54px;
+      top: 58px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, #fff1a6, #ffd76d 60%, #ffb347 100%);
+      box-shadow: 0 0 0 8px rgba(255,215,109,0.08), 0 0 60px rgba(255,191,36,0.24);
+      transform: rotate(8deg);
+      image-rendering: pixelated;
+    }
+
+    .cloud,
+    .cloud::before,
+    .cloud::after {
+      position: absolute;
+      background: rgba(232, 244, 255, 0.88);
+      border-radius: 4px;
+      height: 18px;
+      image-rendering: pixelated;
+    }
+
+    .cloud {
+      width: 90px;
+      top: 86px;
+      left: 58px;
+      opacity: 0.9;
+      animation: floatCloud 22s linear infinite;
+    }
+
+    .cloud::before { content: ""; width: 26px; left: 10px; top: -12px; }
+    .cloud::after { content: ""; width: 34px; right: 12px; top: -10px; }
+
+    .cloud.cloud-2 {
+      width: 110px;
+      top: 148px;
+      left: 180px;
+      transform: scale(0.9);
+      animation-duration: 28s;
+      animation-delay: -7s;
+      opacity: 0.78;
+    }
+
+    .cloud.cloud-3 {
+      width: 76px;
+      top: 58px;
+      left: 310px;
+      transform: scale(0.78);
+      animation-duration: 18s;
+      animation-delay: -4s;
+      opacity: 0.86;
+    }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(32px); }
+      100% { transform: translateX(0); }
+    }
+
+    .mountain {
+      position: absolute;
+      bottom: 138px;
+      width: 0;
+      height: 0;
+      border-left: 120px solid transparent;
+      border-right: 120px solid transparent;
+      border-bottom: 170px solid #294766;
+      filter: drop-shadow(0 15px 18px rgba(0,0,0,0.2));
+      opacity: 0.94;
+    }
+
+    .mountain::after {
+      content: "";
+      position: absolute;
+      left: -40px;
+      top: 26px;
+      width: 0;
+      height: 0;
+      border-left: 40px solid transparent;
+      border-right: 40px solid transparent;
+      border-bottom: 60px solid rgba(236,244,255,0.8);
+    }
+
+    .mountain.m1 { left: 24px; }
+    .mountain.m2 { left: 180px; bottom: 132px; transform: scale(1.15); border-bottom-color: #35587d; }
+    .mountain.m3 { left: 360px; bottom: 138px; transform: scale(0.95); }
+
+    .terrain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 170px;
+      background:
+        linear-gradient(180deg, #3f7f35 0 28px, #6cb04d 28px 34px, #5e4a2a 34px 100%);
+    }
+
+    .terrain::before {
+      content: "";
+      position: absolute;
+      inset: 34px 0 auto 0;
+      height: 100%;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+      opacity: 0.28;
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 92px;
+      width: 24px;
+      height: 70px;
+    }
+
+    .tree .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 7px;
+      width: 10px;
+      height: 28px;
+      background: #5f4321;
+    }
+
+    .tree .leaves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      background: #2fb15f;
+      box-shadow:
+        0 0 0 12px #239950,
+        12px 0 0 0 #36c766,
+        0 12px 0 0 #36c766,
+        12px 12px 0 0 #239950;
+    }
+
+    .tree.t1 { left: 70px; }
+    .tree.t2 { left: 130px; transform: scale(0.92); }
+    .tree.t3 { right: 110px; transform: scale(1.1); }
+    .tree.t4 { right: 190px; transform: scale(0.88); }
+
+    .castle {
+      position: absolute;
+      bottom: 98px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      height: 170px;
+    }
+
+    .castle .wall {
+      position: absolute;
+      bottom: 0;
+      left: 36px;
+      right: 36px;
+      height: 90px;
+      background: #8c98a7;
+      box-shadow: inset 0 -18px 0 rgba(0,0,0,0.12);
+    }
+
+    .castle .wall::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(0deg, rgba(0,0,0,0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.3;
+    }
+
+    .castle .gate {
+      position: absolute;
+      width: 42px;
+      height: 52px;
+      background: #5b3924;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 12px 12px 0 0;
+      box-shadow: inset 0 0 0 3px rgba(0,0,0,0.12);
+    }
+
+    .tower {
+      position: absolute;
+      bottom: 0;
+      width: 56px;
+      height: 126px;
+      background: #a6b3c2;
+      box-shadow: inset 0 -18px 0 rgba(0,0,0,0.12);
+    }
+
+    .tower::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -18px;
+      height: 22px;
+      background: linear-gradient(180deg, #b3c0cf, #909eaf);
+      clip-path: polygon(0 100%, 0 36%, 12% 36%, 12% 100%, 28% 100%, 28% 36%, 44% 36%, 44% 100%, 60% 100%, 60% 36%, 76% 36%, 76% 100%, 92% 100%, 92% 36%, 100% 36%, 100% 100%);
+    }
+
+    .tower::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 16px;
+      width: 18px;
+      height: 30px;
+      background: #495569;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .tower.left { left: 0; }
+    .tower.right { right: 0; }
+
+    .banner {
+      position: absolute;
+      width: 14px;
+      height: 48px;
+      top: 28px;
+      background: linear-gradient(180deg, #7dd3fc, #38bdf8);
+      box-shadow: 0 0 18px rgba(56,189,248,0.18);
+    }
+
+    .banner::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: -12px;
+      width: 4px;
+      height: 60px;
+      background: #d4d9e1;
+    }
+
+    .banner.left { left: 14px; }
+    .banner.right { right: 14px; }
+
+    .hero-card-body {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .server-panel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-panel {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 106px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(8px);
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .mini-value {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .mini-desc {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .ticker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ticker-chip {
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: #dbe7f7;
+    }
+
+    .overview-grid,
+    .mode-grid,
+    .showcase-grid,
+    .links-grid,
+    .staff-preview-grid,
+    .faq-grid,
+    .footer-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .overview-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--line-bright);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(96,165,250,0.12), transparent 28%);
+      pointer-events: none;
+    }
+
+    .icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      font-size: 1.35rem;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .card h3 {
+      font-size: 1.16rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.97rem;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .lore-panel,
+    .timeline-panel {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lore-panel h3,
+    .timeline-panel h3 {
+      font-size: 1.5rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .lore-panel p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .quote-box {
+      margin-top: 22px;
+      padding: 18px 18px 18px 20px;
+      border-left: 4px solid var(--cyan);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      color: var(--soft);
+      line-height: 1.8;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 10px;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 7px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), rgba(255,255,255,0.12));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 22px 18px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 3px solid #08111d;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 0 20px rgba(34,211,238,0.3);
+    }
+
+    .timeline-item small {
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 0.95rem;
+    }
+
+    .mode-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mode-card {
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      position: relative;
+      overflow: hidden;
+      min-height: 260px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-card::before {
+      content: "";
+      position: absolute;
+      inset: -40px auto auto -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      filter: blur(18px);
+    }
+
+    .mode-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      color: #d6e9ff;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mode-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .mode-card p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .mode-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mode-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--soft);
+      font-size: 0.95rem;
+    }
+
+    .mode-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      box-shadow: 0 0 14px rgba(52,211,153,0.45);
+      flex: 0 0 auto;
+    }
+
+    .showcase-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .big-showcase,
+    .mini-showcase-col {
+      display: grid;
+      gap: 18px;
+    }
+
+    .image-card {
+      min-height: 290px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, rgba(96,165,250,0.1), rgba(34,211,238,0.06), rgba(16,185,129,0.05));
+      box-shadow: var(--shadow-lg);
+    }
+
+    .image-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent, rgba(7,17,31,0.82) 88%),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 20%);
+      z-index: 1;
+    }
+
+    .image-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      opacity: 0.26;
+      transform: perspective(700px) rotateX(65deg) scale(1.5);
+      transform-origin: bottom center;
+    }
+
+    .image-overlay {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      z-index: 2;
+    }
+
+    .image-overlay h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .image-overlay p {
+      color: #d0deee;
+      line-height: 1.7;
+      max-width: 60ch;
+    }
+
+    .island,
+    .ship,
+    .portal,
+    .tower-shape,
+    .flag-shape {
+      position: absolute;
+      image-rendering: pixelated;
+    }
+
+    .island {
+      left: 8%;
+      bottom: 24%;
+      width: 220px;
+      height: 70px;
+      background: linear-gradient(180deg, #4ade80 0 20px, #7c5c33 20px 100%);
+      clip-path: polygon(4% 35%, 14% 20%, 36% 18%, 54% 0, 71% 18%, 92% 20%, 98% 52%, 86% 78%, 58% 95%, 24% 88%, 6% 72%);
+      box-shadow: 0 18px 28px rgba(0,0,0,0.28);
+    }
+
+    .ship {
+      right: 12%;
+      bottom: 28%;
+      width: 210px;
+      height: 120px;
+    }
+
+    .ship::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 10px;
+      height: 36px;
+      background: #654321;
+      clip-path: polygon(0 65%, 20% 0, 80% 0, 100% 65%, 90% 100%, 10% 100%);
+    }
+
+    .ship::after {
+      content: "";
+      position: absolute;
+      left: 100px;
+      bottom: 46px;
+      width: 10px;
+      height: 60px;
+      background: #d8e2f0;
+      box-shadow: -42px 10px 0 #d8e2f0;
+    }
+
+    .ship-sail,
+    .ship-sail-2 {
+      position: absolute;
+      background: rgba(232,244,255,0.9);
+      clip-path: polygon(0 0, 100% 26%, 100% 100%, 0 76%);
+    }
+
+    .ship-sail {
+      left: 108px;
+      bottom: 52px;
+      width: 58px;
+      height: 44px;
+    }
+
+    .ship-sail-2 {
+      left: 68px;
+      bottom: 46px;
+      width: 40px;
+      height: 32px;
+    }
+
+    .portal {
+      width: 120px;
+      height: 160px;
+      left: 50%;
+      top: 18%;
+      transform: translateX(-50%);
+      border: 14px solid #2f2b44;
+      border-radius: 18px 18px 8px 8px;
+      background: linear-gradient(180deg, #8b5cf6, #3b82f6 55%, #22d3ee);
+      box-shadow: 0 0 34px rgba(59,130,246,0.35);
+    }
+
+    .tower-shape {
+      right: 18%;
+      top: 16%;
+      width: 84px;
+      height: 180px;
+      background: linear-gradient(180deg, #9aa8bb, #7b8ba0);
+      clip-path: polygon(18% 100%, 18% 18%, 0 18%, 0 8%, 18% 8%, 18% 0, 82% 0, 82% 8%, 100% 8%, 100% 18%, 82% 18%, 82% 100%);
+      box-shadow: 0 18px 28px rgba(0,0,0,0.26);
+    }
+
+    .flag-shape {
+      right: 21%;
+      top: 8%;
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(180deg, #38bdf8, #0ea5e9);
+      clip-path: polygon(0 0, 100% 22%, 62% 50%, 100% 80%, 0 100%);
+    }
+
+    .waterline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 24%;
+      background: linear-gradient(180deg, rgba(56,189,248,0.35), rgba(14,165,233,0.18));
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .links-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .link-card {
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 220px;
+      transition: 0.28s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--line-bright);
+    }
+
+    .link-card h3 {
+      font-size: 1.16rem;
+      letter-spacing: -0.03em;
+    }
+
+    .link-card p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #d8ecff;
+      font-weight: 700;
+    }
+
+    .staff-preview-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .staff-card {
+      padding: 24px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .staff-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -10%;
+      width: 160px;
+      height: 160px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(18px);
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+      border-radius: 22px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.12);
+      background:
+        linear-gradient(135deg, rgba(96,165,250,0.18), rgba(34,211,238,0.14)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      box-shadow: 0 18px 28px rgba(0,0,0,0.24);
+      overflow: hidden;
+    }
+
+    .avatar::before,
+    .avatar::after {
+      content: "";
+      position: absolute;
+      background: rgba(255,255,255,0.85);
+      image-rendering: pixelated;
+    }
+
+    .avatar::before {
+      width: 48px;
+      height: 22px;
+      left: 20px;
+      top: 18px;
+      box-shadow:
+        0 0 0 10px rgba(34,211,238,0.15),
+        0 24px 0 0 rgba(255,255,255,0.25);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .avatar::after {
+      width: 22px;
+      height: 22px;
+      left: 33px;
+      top: 44px;
+      background: rgba(5,16,30,0.55);
+      box-shadow: 18px 0 0 rgba(5,16,30,0.55);
+    }
+
+    .staff-card h3 {
+      font-size: 1.22rem;
+      letter-spacing: -0.03em;
+    }
+
+    .role {
+      display: inline-flex;
+      margin-top: 10px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--line);
+      color: #d3e8fd;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .staff-card p {
+      color: var(--muted);
+      line-height: 1.74;
+    }
+
+    .faq-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .faq-item {
+      padding: 20px 20px 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      transition: 0.28s ease;
+    }
+
+    .faq-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-bright);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .faq-question strong {
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .faq-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      flex: 0 0 auto;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(34,211,238,0.14);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-answer p {
+      padding-top: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .cta-banner {
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      background:
+        radial-gradient(circle at top left, rgba(34,211,238,0.12), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(167,139,250,0.12), transparent 20%),
+        linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h3 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 10px;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 70ch;
+    }
+
+    footer {
+      padding: 40px 0 70px;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      align-items: start;
+    }
+
+    .footer-box {
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+
+    .footer-box h4 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-box p,
+    .footer-box li,
+    .footer-box a {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .footer-box ul {
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-bottom {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .status-online,
+    .status-beta,
+    .status-event {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.035);
+      font-size: 0.88rem;
+      color: #d7e8fa;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16,185,129,0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(40px);
+      opacity: 0.18;
+      z-index: -1;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .floating-orb.orb-1 {
+      width: 180px;
+      height: 180px;
+      background: var(--cyan);
+      top: 120px;
+      left: -50px;
+    }
+
+    .floating-orb.orb-2 {
+      width: 220px;
+      height: 220px;
+      background: var(--violet);
+      bottom: 120px;
+      right: -70px;
+      animation-duration: 18s;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-20px) translateX(0); }
+      to { transform: translateY(25px) translateX(18px); }
+    }
+
+    @media (max-width: 1180px) {
+      .nav {
+        gap: 4px;
+      }
+
+      .hero-grid,
+      .split-section,
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .overview-grid,
+      .links-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .mode-grid,
+      .staff-preview-grid,
+      .footer-grid,
+      .faq-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        height: auto;
+        min-height: var(--nav-h);
+        flex-wrap: wrap;
+        padding: 14px;
+      }
+
+      .mobile-toggle {
+        display: inline-block;
+      }
+
+      .nav {
+        order: 4;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.32s ease;
+      }
+
+      .topbar.open .nav {
+        max-height: 340px;
+        padding-top: 8px;
+      }
+
+      .nav-actions {
+        margin-left: auto;
+      }
+
+      .hero-stats,
+      .server-panel,
+      .mode-grid,
+      .staff-preview-grid,
+      .faq-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .lore-panel,
+      .timeline-panel,
+      .cta-banner {
+        border-radius: 24px;
+      }
+
+      .overview-grid,
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 24px;
+      }
+
+      .hero-title {
+        max-width: none;
+      }
+
+      .brand-copy span {
+        display: none;
+      }
+
+      .nav-actions .btn-ghost {
+        display: none;
+      }
+
+      .hero-scene {
+        height: 300px;
+      }
+
+      .mountain.m3,
+      .tree.t4,
+      .cloud.cloud-3,
+      .flag-shape,
+      .tower-shape {
+        display: none;
+      }
+
+      .castle {
+        transform: translateX(-50%) scale(0.82);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+
+  <div class="topbar-wrap container">
+    <header class="topbar" id="topbar">
+      <a href="#home" class="brand" aria-label="Jcrimzy's Civilization Experiment home">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <strong>Jcrimzy's Civilization Experiment</strong>
+          <span>Minecraft geopolitics, history, alliances, and worldbuilding</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home Page</a>
+        <a href="staff.html">Staff Page</a>
+        <a href="events.html">Past Events</a>
+        <a href="rules.html">Rules</a>
+        <a href="lore.html">Lore</a>
+        <a href="apply.html">Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-ghost" href="#faq">FAQ</a>
+        <a class="btn" href="#join">Join Now</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="dot"></span> A server where nations rise, alliances fracture, and history gets written live</div>
+
+          <div class="hero-badges">
+            <div class="status-online"><span class="pulse"></span> Server status: Online</div>
+            <div class="status-beta">🌍 Persistent world</div>
+            <div class="status-event">⚔️ Civilization gameplay</div>
+          </div>
+
+          <h1 class="hero-title"><span class="gradient-text">Jcrimzy's Civilization Experiment</span></h1>
+
+          <p class="hero-desc">
+            Welcome to the official homepage for Jcrimzy's server built around conflict, diplomacy, expansion, betrayal, rebuilding, and the stories that emerge when players shape civilization together.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#join" class="btn">Enter the Experiment</a>
+            <a href="#overview" class="btn-soft">Explore Overview</a>
+            <a href="events.html" class="btn-ghost">See Past Events</a>
+          </div>
+
+          <div class="hero-stats">
+            <article class="hero-stat">
+              <strong>Player-Driven</strong>
+              <span>Nations, borders, treaties, wars, and peace deals are made by the community.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Story-Rich</strong>
+              <span>Every monument, city, battle, and alliance can become part of the server’s history.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Always Evolving</strong>
+              <span>What you build today can define the politics and culture of tomorrow.</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Visual server preview">
+          <div class="hero-scene">
+            <div class="sun"></div>
+            <div class="cloud"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="mountain m1"></div>
+            <div class="mountain m2"></div>
+            <div class="mountain m3"></div>
+
+            <div class="castle">
+              <div class="tower left">
+                <div class="banner left"></div>
+              </div>
+              <div class="wall">
+                <div class="gate"></div>
+              </div>
+              <div class="tower right">
+                <div class="banner right"></div>
+              </div>
+            </div>
+
+            <div class="tree t1"><div class="trunk"></div><div class="leaves"></div></div>
+            <div class="tree t2"><div class="trunk"></div><div class="leaves"></div></div>
+            <div class="tree t3"><div class="trunk"></div><div class="leaves"></div></div>
+            <div class="tree t4"><div class="trunk"></div><div class="leaves"></div></div>
+
+            <div class="terrain"></div>
+          </div>
+
+          <div class="hero-card-body">
+            <div class="server-panel">
+              <article class="mini-panel">
+                <span class="mini-label">Theme</span>
+                <strong class="mini-value">Civilizations & Nations</strong>
+                <span class="mini-desc">Build a homeland, forge your identity, and decide whether your people become feared, admired, or legendary.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Main Focus</span>
+                <strong class="mini-value">Conflict + Diplomacy</strong>
+                <span class="mini-desc">This is not just survival. Strategy, negotiations, reputations, and alliances shape the world.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Server Mood</span>
+                <strong class="mini-value">Immersive & Competitive</strong>
+                <span class="mini-desc">Expect city-building, tension, lore, projects, rivalries, and major event arcs.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Index Page Goal</span>
+                <strong class="mini-value">First Impression Hub</strong>
+                <span class="mini-desc">Use this page as your launch point into staff info, rules, map pages, lore, and historical records.</span>
+              </article>
+            </div>
+
+            <div class="ticker" aria-label="Feature highlights">
+              <span class="ticker-chip">🏰 Kingdoms</span>
+              <span class="ticker-chip">📜 Treaties</span>
+              <span class="ticker-chip">⚔️ Warfare</span>
+              <span class="ticker-chip">🗺️ Exploration</span>
+              <span class="ticker-chip">🏛️ Cities</span>
+              <span class="ticker-chip">🧭 Politics</span>
+              <span class="ticker-chip">🕯️ Lore</span>
+              <span class="ticker-chip">🎉 Community Events</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Server overview</div>
+            <h2 class="title">What this server is all about</h2>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <article class="card reveal">
+            <div class="icon-box">🌍</div>
+            <h3>Living World</h3>
+            <p>The world is meant to feel inhabited and reactive. Settlements develop, roads connect territories, and player choices leave visible marks on the landscape.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box">🏛️</div>
+            <h3>Civilization Building</h3>
+            <p>Build towns, capitals, walls, ports, industrial zones, forts, temples, trade hubs, and monuments that represent your culture and ambitions.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box">⚖️</div>
+            <h3>Diplomacy & Politics</h3>
+            <p>Power comes from more than combat. Negotiation, trust, leverage, pacts, and influence can shape history just as much as swords and siege plans.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box">🔥</div>
+            <h3>Legendary Events</h3>
+            <p>Major wars, summit meetings, elections, betrayals, alliances, ceremonial build projects, and crises can all become defining server moments.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-section">
+        <article class="lore-panel reveal">
+          <div class="eyebrow"><span class="dot"></span> Atmosphere</div>
+          <h3>More than survival. This is a social world experiment.</h3>
+          <p>
+            At its core, this server is about what happens when people are given territory, resources, freedom, and reasons to cooperate or compete. Some groups may become peaceful builders. Others may become expansionist powers. Some may focus on culture, trade, or architecture. Others might live for military dominance, espionage, or strategic alliances.
+          </p>
+          <p>
+            That is what makes a civilization experiment memorable: every player can influence the tone of the era. Peace can be fragile. Borders can shift. Great capitals can rise. Smaller groups can surprise everyone. The world becomes meaningful because the players make it meaningful.
+          </p>
+          <div class="quote-box">
+            “The strongest nation is not always the one with the most gear. Sometimes it is the one with the best allies, the deepest culture, the smartest leaders, or the will to rebuild after everything falls apart.”
+          </div>
+        </article>
+
+
+        <div class="showcase-grid">
+          <article class="image-card reveal">
+            <div class="image-pattern"></div>
+            <div class="island"></div>
+            <div class="ship">
+              <div class="ship-sail"></div>
+              <div class="ship-sail-2"></div>
+            </div>
+            <div class="waterline"></div>
+            <div class="image-overlay">
+              <h3>Explore continents, coasts, and frontiers</h3>
+              <p>Every civilization starts somewhere. Some players will settle the safest valley. Others will chase remote islands, frozen regions, mountain plateaus, or strategic coastlines that could one day become the heart of a naval empire.</p>
+            </div>
+          </article>
+
+          <div class="mini-showcase-col">
+            <article class="image-card reveal" style="min-height: 220px;">
+              <div class="image-pattern"></div>
+              <div class="portal"></div>
+              <div class="image-overlay">
+                <h3>Danger, mystery, and expansion</h3>
+                <p>Adventure and risk remain central to growth.</p>
+              </div>
+            </article>
+
+            <article class="image-card reveal" style="min-height: 220px;">
+              <div class="image-pattern"></div>
+              <div class="tower-shape"></div>
+              <div class="flag-shape"></div>
+              <div class="image-overlay">
+                <h3>Symbols matter</h3>
+                <p>Banners, capital towers, and architecture turn settlements into recognizable nations.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <div class="links-grid">
+          <a class="link-card reveal" href="staff.html">
+            <div>
+              <div class="icon-box">🛡️</div>
+              <h3>Staff Page</h3>
+              <p>Introduce moderators, admins, managers, and key team members with their responsibilities, specialties, and community roles.</p>
+            </div>
+            <span class="link-arrow">Visit page →</span>
+          </a>
+
+          <a class="link-card reveal" href="events.html">
+            <div>
+              <div class="icon-box">📜</div>
+              <h3>Past Events</h3>
+              <p>Track the greatest wars, major peace conferences, world announcements, and the dramatic moments that shaped the map.</p>
+            </div>
+            <span class="link-arrow">Visit page →</span>
+          </a>
+
+          <a class="link-card reveal" href="factions.html">
+            <div>
+              <div class="icon-box">🏳️</div>
+              <h3>Factions & Nations</h3>
+              <p>Display active civilizations, their banners, notable cities, alliances, and public descriptions of their identity or ambitions.</p>
+            </div>
+            <span class="link-arrow">Visit page →</span>
+          </a>
+
+          <a class="link-card reveal" href="rules.html">
+            <div>
+              <div class="icon-box">⚖️</div>
+              <h3>Rules & Guidelines</h3>
+              <p>Keep the experiment fun and fair with behavior standards, raiding policies, event rules, claim systems, and moderation notes.</p>
+            </div>
+            <span class="link-arrow">Visit page →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+        <div class="staff-preview-grid">
+          <article class="staff-card reveal">
+            <div class="avatar"></div>
+            <h3>Jcrimzy</h3>
+            <span class="role">Owner / Creator</span>
+            <p>Vision holder for the experiment, setting the overall direction of the world, the site, and the atmosphere players step into.</p>
+          </article>
+
+          <article class="staff-card reveal">
+            <div class="avatar"></div>
+            <h3>Server Administration</h3>
+            <span class="role">Operations</span>
+            <p>Handles structure, player support, issue resolution, enforcement, event assistance, and behind-the-scenes organization.</p>
+          </article>
+
+          <article class="staff-card reveal">
+            <div class="avatar"></div>
+            <h3>Community Moderation</h3>
+            <span class="role">Player Support</span>
+            <p>Keeps the experience welcoming, fair, readable, and enjoyable so major stories can happen without chaos ruining the server.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Quick answers</div>
+            <h2 class="title">Frequently asked questions</h2>
+            <p class="subtitle">
+              New visitors usually need a few quick answers before they commit to joining. This section keeps the homepage useful without becoming overloaded.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-item reveal open">
+            <button class="faq-question" type="button">
+              <strong>What is a civilization experiment server?</strong>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="max-height: 200px;">
+              <p>It is a server where players shape the world together through nations, diplomacy, wars, alliances, building projects, and long-term social dynamics rather than simply playing isolated survival.</p>
+            </div>
+          </article>
+    </section>
+
+    <section class="section" id="join">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+          <div class="hero-actions">
+            <a href="apply.html" class="btn">Apply / Join</a>
+            <a href="rules.html" class="btn-ghost">Read Rules</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-box reveal">
+          <h4>Jcrimzy's Civilization Experiment</h4>
+        </div>
+
+        <div class="footer-box reveal">
+          <h4>Site Navigation</h4>
+          <ul>
+            <li><a href="#home">Home Page</a></li>
+            <li><a href="staff.html">Staff Page</a></li>
+            <li><a href="events.html">Past Events</a></li>
+            <li><a href="factions.html">Factions</a></li>
+            <li><a href="rules.html">Rules</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-box reveal">
+          <h4>Extra Pages</h4>
+          <ul>
+            <li><a href="map.html">World Map</a></li>
+            <li><a href="lore.html">Lore Archive</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="apply.html">Applications</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-box reveal">
+          <h4>Starter Placeholders</h4>
+          <ul>
+            <li>Server IP: <span>play.yourserver.net</span></li>
+            <li>Discord: <span>discord.gg/yourinvite</span></li>
+            <li>Season: <span>Current World Era</span></li>
+            <li>Status: <span>Online / Active</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom reveal">
+        <span>© 2026 Jcrimzy's Civilization Experiment. All rights reserved.</span>
+        <span>Designed as a dramatic index page with room for future expansion.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    const mobileToggle = document.getElementById('mobileToggle');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = topbar.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => io.observe(el));
+
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const btn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      btn.addEventListener('click', () => {
+        const open = item.classList.contains('open');
+        faqItems.forEach((other) => {
+          other.classList.remove('open');
+          const otherAnswer = other.querySelector('.faq-answer');
+          if (otherAnswer) otherAnswer.style.maxHeight = '0px';
+        });
+        if (!open) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+    const sections = [...navLinks]
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    const activateLink = () => {
+      const y = window.scrollY + 140;
+      let currentId = '#home';
+      sections.forEach((section) => {
+        if (section.offsetTop <= y) {
+          currentId = '#' + section.id;
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === currentId);
+      });
+    };
+
+    window.addEventListener('scroll', activateLink, { passive: true });
+    activateLink();
+
+    const heroStatValues = document.querySelectorAll('.hero-stat strong');
+    heroStatValues.forEach((el, index) => {
+      el.style.transitionDelay = `${index * 120}ms`;
+    });
+  </script>
+</body>
+</html>

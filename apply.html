@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply | Jcrimzy's Civilization Experiment</title>
+  <meta name="description" content="Apply to join Jcrimzy's Civilization Experiment through the Discord server." />
+  <style>
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0f172a;
+      --bg-3: #111827;
+      --text: #e5f3ff;
+      --muted: #9fb2c8;
+      --soft: #c9d9ea;
+      --line: rgba(148, 163, 184, 0.22);
+      --line-bright: rgba(147, 197, 253, 0.35);
+      --blue: #60a5fa;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --gold: #fbbf24;
+      --discord: #5865f2;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.45);
+      --radius-xl: 40px;
+      --container: 1220px;
+      --nav-h: 82px;
+      --grid: rgba(255, 255, 255, 0.035);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.11), transparent 20%),
+        radial-gradient(circle at 70% 70%, rgba(52, 211, 153, 0.08), transparent 18%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 35%, var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      opacity: 0.6;
+    }
+
+    body::after {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.12), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(251, 191, 36, 0.06), transparent 24%),
+        radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.08), transparent 26%);
+      z-index: -3;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 32px), var(--container)); margin-inline: auto; }
+
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      padding-top: 12px;
+    }
+
+    .topbar {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(7,17,31,0.88), rgba(15,23,42,0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer { to { transform: translateX(100%); } }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      position: relative;
+      flex: 0 0 auto;
+      background:
+        linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(34, 211, 238, 0.14)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 12px 24px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after { content: ""; position: absolute; inset: 0; }
+
+    .brand-mark::before {
+      background:
+        linear-gradient(90deg, transparent 0 20%, rgba(255,255,255,0.1) 20% 24%, transparent 24% 100%),
+        linear-gradient(0deg, transparent 0 20%, rgba(255,255,255,0.08) 20% 24%, transparent 24% 100%),
+        linear-gradient(135deg, rgba(34,211,238,0.8), rgba(52,211,153,0.65));
+      clip-path: polygon(18% 18%, 82% 18%, 82% 82%, 18% 82%);
+      opacity: 0.9;
+    }
+
+    .brand-mark::after {
+      inset: auto 9px 9px 9px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.18);
+      filter: blur(4px);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #dce9f8;
+      font-size: 0.94rem;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: rgba(255,255,255,0.05);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 8px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .btn, .btn-ghost, .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 16px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      transition: 0.28s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04111f;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(34, 211, 238, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 36px rgba(34, 211, 238, 0.32);
+    }
+
+    .btn.discord-btn {
+      background: linear-gradient(135deg, #7289da, var(--discord));
+      color: white;
+      box-shadow: 0 10px 24px rgba(88, 101, 242, 0.28);
+    }
+
+    .btn.discord-btn:hover {
+      box-shadow: 0 16px 36px rgba(88, 101, 242, 0.34);
+    }
+
+    .btn-ghost, .btn-soft {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover, .btn-soft:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-bright);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span,
+    .mobile-toggle::before,
+    .mobile-toggle::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      height: 2px;
+      border-radius: 999px;
+      background: white;
+      transition: 0.25s ease;
+    }
+
+    .mobile-toggle span { top: 22px; }
+    .mobile-toggle::before { top: 15px; }
+    .mobile-toggle::after { top: 29px; }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(40px);
+      opacity: 0.18;
+      z-index: -1;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .floating-orb.orb-1 {
+      width: 180px;
+      height: 180px;
+      background: var(--cyan);
+      top: 120px;
+      left: -50px;
+    }
+
+    .floating-orb.orb-2 {
+      width: 220px;
+      height: 220px;
+      background: var(--violet);
+      bottom: 120px;
+      right: -70px;
+      animation-duration: 18s;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-20px) translateX(0); }
+      to { transform: translateY(25px) translateX(18px); }
+    }
+
+    .section { padding: 88px 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--line-bright);
+      background: rgba(15, 23, 42, 0.58);
+      border-radius: 999px;
+      color: #d7ebff;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--discord), var(--cyan));
+      box-shadow: 0 0 14px rgba(88, 101, 242, 0.7);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 26px;
+      align-items: stretch;
+      padding-top: 34px;
+    }
+
+    .hero-copy {
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)),
+        linear-gradient(135deg, rgba(96,165,250,0.08), rgba(34,211,238,0.05));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-copy::before,
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .hero-copy::before {
+      width: 260px;
+      height: 260px;
+      background: rgba(96,165,250,0.22);
+      top: -80px;
+      right: -50px;
+    }
+
+    .hero-copy::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(88,101,242,0.18);
+      bottom: -80px;
+      left: -40px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.9rem, 7vw, 5.7rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      margin-top: 18px;
+      max-width: 10ch;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #f8fbff 0%, #dce8ff 28%, #9eb8ff 68%, #8ad8ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.04rem;
+      max-width: 64ch;
+      margin-top: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-stat strong { font-size: 1.26rem; letter-spacing: -0.04em; }
+    .hero-stat span { color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(88,101,242,0.14), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(34,211,238,0.12), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scene {
+      position: relative;
+      height: 430px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #1b2554 0%, #17254a 22%, #14243b 48%, #111827 100%);
+    }
+
+    .discord-moon {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      right: 54px;
+      top: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c7d2fe, #93c5fd 58%, #5865f2 100%);
+      box-shadow: 0 0 0 8px rgba(88,101,242,0.08), 0 0 60px rgba(88,101,242,0.24);
+      transform: rotate(8deg);
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.18);
+      animation: floatBox 4s ease-in-out infinite alternate;
+    }
+
+    .bubble.b1 { left: 52px; top: 96px; width: 110px; height: 56px; }
+    .bubble.b2 { left: 120px; top: 162px; width: 150px; height: 68px; animation-delay: .6s; }
+    .bubble.b3 { right: 118px; top: 160px; width: 120px; height: 58px; animation-delay: 1s; }
+
+    @keyframes floatBox {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    .discord-platform {
+      position: absolute;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 220px;
+      z-index: 2;
+    }
+
+    .platform-base {
+      position: absolute;
+      left: 40px;
+      right: 40px;
+      bottom: 0;
+      height: 56px;
+      background: linear-gradient(180deg, #9aa8bb, #74849a);
+      clip-path: polygon(4% 100%, 0 18%, 100% 18%, 96% 100%);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.24);
+    }
+
+    .platform-base::after {
+      content: "DISCORD APPLICATION";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: #eef7ff;
+      white-space: nowrap;
+      text-shadow: 0 0 16px rgba(255,255,255,0.22);
+    }
+
+    .portal {
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%);
+      width: 156px;
+      height: 148px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #8da2fb, #5865f2 62%, #22d3ee 100%);
+      box-shadow: 0 18px 28px rgba(0,0,0,0.28), 0 0 40px rgba(88,101,242,0.22);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .portal::before,
+    .portal::after {
+      content: "";
+      position: absolute;
+      background: white;
+      border-radius: 999px;
+      opacity: 0.96;
+    }
+
+    .portal::before {
+      width: 22px;
+      height: 22px;
+      left: 38px;
+      top: 54px;
+      box-shadow: 56px 0 0 0 white;
+    }
+
+    .portal::after {
+      width: 78px;
+      height: 34px;
+      left: 39px;
+      top: 82px;
+      border-radius: 18px 18px 22px 22px;
+    }
+
+    .connector {
+      position: absolute;
+      width: 16px;
+      height: 54px;
+      background: linear-gradient(180deg, #dbeafe, #93c5fd);
+      border-radius: 999px;
+      top: 104px;
+      box-shadow: 0 0 16px rgba(147,197,253,0.22);
+    }
+
+    .connector.c1 { left: 44px; transform: rotate(-18deg); }
+    .connector.c2 { right: 44px; transform: rotate(18deg); }
+
+    .terrain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 156px;
+      background: linear-gradient(180deg, #3f7f35 0 28px, #6cb04d 28px 34px, #5e4a2a 34px 100%);
+    }
+
+    .terrain::before {
+      content: "";
+      position: absolute;
+      inset: 34px 0 auto 0;
+      height: 100%;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(0deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+      opacity: 0.28;
+    }
+
+    .scene-tags {
+      position: absolute;
+      inset: auto 0 18px 0;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      z-index: 3;
+      flex-wrap: wrap;
+      padding-inline: 16px;
+    }
+
+    .scene-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(7,17,31,0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #dbeafe;
+      font-size: 0.88rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card-body {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-panel {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 108px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(8px);
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .mini-value {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.14rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .mini-desc {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-top: 18px;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .apply-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel h3 {
+      font-size: 1.5rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      line-height: 1.82;
+      margin-bottom: 16px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      list-style: none;
+      margin-top: 18px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(88,101,242,0.24), rgba(34,211,238,0.18));
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white;
+      font-weight: 800;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .step span {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .discord-panel {
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid rgba(88,101,242,0.24);
+      background:
+        radial-gradient(circle at top left, rgba(88,101,242,0.16), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(34,211,238,0.12), transparent 20%),
+        linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .discord-panel::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto auto -10%;
+      width: 240px;
+      height: 240px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(24px);
+    }
+
+    .discord-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(88,101,242,0.25);
+      background: rgba(88,101,242,0.12);
+      color: #e5ecff;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .discord-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16,185,129,0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    .discord-panel h3 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.05em;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .discord-panel p {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.82;
+      position: relative;
+      z-index: 1;
+      max-width: 70ch;
+    }
+
+    .link-box {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      position: relative;
+      z-index: 1;
+    }
+
+    .link-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .link-text {
+      display: block;
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #eaf1ff;
+      word-break: break-all;
+    }
+
+    .placeholder-note {
+      margin-top: 12px;
+      color: var(--soft);
+      font-size: 0.92rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    footer { padding: 40px 0 70px; }
+
+    .footer-box {
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+
+    .footer-box h4 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-box p,
+    .footer-box li,
+    .footer-box a {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .footer-box ul { display: grid; gap: 8px; list-style: none; }
+
+    .footer-bottom {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid, .apply-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        height: auto;
+        min-height: var(--nav-h);
+        flex-wrap: wrap;
+        padding: 14px;
+      }
+
+      .mobile-toggle { display: inline-block; }
+
+      .nav {
+        order: 4;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.32s ease;
+      }
+
+      .topbar.open .nav {
+        max-height: 320px;
+        padding-top: 8px;
+      }
+
+      .nav-actions { margin-left: auto; }
+      .hero-stats, .panel-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 72px 0; }
+      .hero-copy, .hero-card, .panel, .discord-panel { border-radius: 24px; }
+      .hero-copy { padding: 24px; }
+      .brand-copy span { display: none; }
+      .nav-actions .btn-ghost { display: none; }
+      .scene { height: 360px; }
+      .discord-platform { transform: translateX(-50%) scale(0.84); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+
+  <div class="topbar-wrap container">
+    <header class="topbar" id="topbar">
+      <a href="index.html" class="brand" aria-label="Jcrimzy's Civilization Experiment home">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <strong>Jcrimzy's Civilization Experiment</strong>
+          <span>Minecraft geopolitics, history, alliances, and worldbuilding</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html">Home Page</a>
+        <a href="staff.html">Staff Page</a>
+        <a href="events.html">Past Events</a>
+        <a href="rules.html">Rules</a>
+        <a href="lore.html">Lore</a>
+        <a href="apply.html" class="active">Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-ghost" href="#join">Apply</a>
+        <a class="btn discord-btn" href="https://discord.gg/VFrVCQtdQG" target="_blank" rel="noopener noreferrer">Discord</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="dot"></span> Application page</div>
+          <h1 class="hero-title"><span class="gradient-text">Apply through Discord</span></h1>
+          <p class="hero-desc">
+            Applications are handled through the server’s Discord bot. To apply, join the Discord server and complete the application there.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#join" class="btn discord-btn">Open Application</a>
+            <a href="index.html" class="btn-soft">Back Home</a>
+            <a href="rules.html" class="btn-ghost">Read Rules</a>
+          </div>
+
+          <div class="hero-stats">
+            <article class="hero-stat">
+              <strong>Discord Bot</strong>
+              <span>The application process happens through the server bot, not this website.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Fast Access</strong>
+              <span>Join the Discord and go straight to the application system.</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <div class="scene">
+            <div class="discord-moon"></div>
+            <div class="bubble b1"></div>
+            <div class="bubble b2"></div>
+            <div class="bubble b3"></div>
+
+            <div class="discord-platform">
+              <div class="portal"></div>
+              <div class="connector c1"></div>
+              <div class="connector c2"></div>
+              <div class="platform-base"></div>
+            </div>
+
+            <div class="scene-tags">
+              <span class="scene-chip">🤖 Bot Application</span>
+              <span class="scene-chip">💬 Join Discord</span>
+              <span class="scene-chip">📨 Apply There</span>
+            </div>
+
+            <div class="terrain"></div>
+          </div>
+
+          <div class="hero-card-body">
+            <div class="panel-grid">
+              <article class="mini-panel">
+                <span class="mini-label">Application method</span>
+                <strong class="mini-value">Discord Bot</strong>
+                <span class="mini-desc">The full application is not hosted on the site.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Where to go</span>
+                <strong class="mini-value">Server Discord</strong>
+                <span class="mini-desc">Join the server and use the bot there.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Site role</span>
+                <strong class="mini-value">Redirect Hub</strong>
+                <span class="mini-desc">This page points players to the correct application place.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Link status</span>
+                <strong class="mini-value">Active</strong>
+                <span class="mini-desc">https://discord.gg/VFrVCQtdQG</span>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="join">
+      <div class="container apply-grid">
+        <article class="panel reveal">
+          <div class="eyebrow"><span class="dot"></span> How to apply</div>
+          <h3>Join the Discord server and use the bot</h3>
+          <p>The website does not host the application form directly. Everything goes through the server Discord.</p>
+          <ul class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Join the Discord server</strong>
+                <span>Use the invite link on this page to enter the server.</span>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Find the application bot or channel</strong>
+                <span>Go to the bot-based application area inside the server.</span>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Complete the application there</strong>
+                <span>Answer the bot prompts and submit through Discord.</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="discord-panel reveal">
+          <span class="discord-badge"><span class="discord-dot"></span> Discord application link</span>
+          <h3>Server invite</h3>
+          <p>Use this link to join the Discord server and apply through the bot.</p>
+
+          <div class="link-box">
+            <span class="link-label">Discord invite</span>
+            <span class="link-text">https://discord.gg/VFrVCQtdQG</span>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn discord-btn" href="https://discord.gg/VFrVCQtdQG" target="_blank" rel="noopener noreferrer">Join Discord</a>
+            <a class="btn-ghost" href="rules.html">Read Rules First</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-box reveal">
+          <h4>Jcrimzy's Civilization Experiment</h4>
+          <p>Application page for joining through the Discord bot.</p>
+        </div>
+        <div class="footer-box reveal">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="staff.html">Staff Page</a></li>
+            <li><a href="events.html">Past Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-box reveal">
+          <h4>More Pages</h4>
+          <ul>
+            <li><a href="rules.html">Rules</a></li>
+            <li><a href="lore.html">Lore</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+        <div class="footer-box reveal">
+          <h4>Apply</h4>
+          <ul>
+            <li>Join Discord</li>
+            <li>Use the bot</li>
+            <li>Submit application</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom reveal">
+        <span>© 2026 Jcrimzy's Civilization Experiment.</span>
+        <span>Applications handled through Discord.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    const mobileToggle = document.getElementById('mobileToggle');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = topbar.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Page | Jcrimzy's Civilization Experiment</title>
+  <meta name="description" content="Meet the staff of Jcrimzy's Civilization Experiment." />
+  <style>
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0f172a;
+      --bg-3: #111827;
+      --text: #e5f3ff;
+      --muted: #9fb2c8;
+      --soft: #c9d9ea;
+      --line: rgba(148, 163, 184, 0.22);
+      --line-bright: rgba(147, 197, 253, 0.35);
+      --blue: #60a5fa;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --gold: #fbbf24;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.45);
+      --radius-xl: 40px;
+      --container: 1220px;
+      --nav-h: 82px;
+      --grid: rgba(255, 255, 255, 0.035);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.11), transparent 20%),
+        radial-gradient(circle at 70% 70%, rgba(52, 211, 153, 0.08), transparent 18%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 35%, var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      opacity: 0.6;
+    }
+
+    body::after {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.12), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(251, 191, 36, 0.06), transparent 24%),
+        radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.08), transparent 26%);
+      z-index: -3;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin-inline: auto;
+    }
+
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      padding-top: 12px;
+    }
+
+    .topbar {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(7,17,31,0.88), rgba(15,23,42,0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer { to { transform: translateX(100%); } }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      position: relative;
+      flex: 0 0 auto;
+      background:
+        linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(34, 211, 238, 0.14)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 12px 24px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after { content: ""; position: absolute; inset: 0; }
+
+    .brand-mark::before {
+      background:
+        linear-gradient(90deg, transparent 0 20%, rgba(255,255,255,0.1) 20% 24%, transparent 24% 100%),
+        linear-gradient(0deg, transparent 0 20%, rgba(255,255,255,0.08) 20% 24%, transparent 24% 100%),
+        linear-gradient(135deg, rgba(34,211,238,0.8), rgba(52,211,153,0.65));
+      clip-path: polygon(18% 18%, 82% 18%, 82% 82%, 18% 82%);
+      opacity: 0.9;
+    }
+
+    .brand-mark::after {
+      inset: auto 9px 9px 9px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.18);
+      filter: blur(4px);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #dce9f8;
+      font-size: 0.94rem;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: rgba(255,255,255,0.05);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 8px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .btn, .btn-ghost, .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 16px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      transition: 0.28s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04111f;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(34, 211, 238, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 36px rgba(34, 211, 238, 0.32);
+    }
+
+    .btn-ghost, .btn-soft {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover, .btn-soft:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-bright);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span,
+    .mobile-toggle::before,
+    .mobile-toggle::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      height: 2px;
+      border-radius: 999px;
+      background: white;
+      transition: 0.25s ease;
+    }
+
+    .mobile-toggle span { top: 22px; }
+    .mobile-toggle::before { top: 15px; }
+    .mobile-toggle::after { top: 29px; }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(40px);
+      opacity: 0.18;
+      z-index: -1;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .floating-orb.orb-1 {
+      width: 180px;
+      height: 180px;
+      background: var(--cyan);
+      top: 120px;
+      left: -50px;
+    }
+
+    .floating-orb.orb-2 {
+      width: 220px;
+      height: 220px;
+      background: var(--violet);
+      bottom: 120px;
+      right: -70px;
+      animation-duration: 18s;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-20px) translateX(0); }
+      to { transform: translateY(25px) translateX(18px); }
+    }
+
+    .section { position: relative; padding: 88px 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--line-bright);
+      background: rgba(15, 23, 42, 0.58);
+      border-radius: 999px;
+      color: #d7ebff;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 26px;
+      align-items: stretch;
+      padding-top: 34px;
+    }
+
+    .hero-copy {
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)),
+        linear-gradient(135deg, rgba(96,165,250,0.08), rgba(34,211,238,0.05));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-copy::before,
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .hero-copy::before {
+      width: 260px;
+      height: 260px;
+      background: rgba(96,165,250,0.24);
+      top: -80px;
+      right: -50px;
+    }
+
+    .hero-copy::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(34,211,238,0.18);
+      bottom: -80px;
+      left: -40px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 5.3rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      margin-top: 20px;
+      max-width: 10ch;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #f8fbff 0%, #dceeff 28%, #8ad8ff 64%, #9effd8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.04rem;
+      max-width: 66ch;
+      margin-top: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-stat strong { font-size: 1.35rem; letter-spacing: -0.04em; }
+    .hero-stat span { color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(34,211,238,0.12), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(167,139,250,0.12), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      min-height: 690px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scene {
+      position: relative;
+      height: 390px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #1c3350 0%, #15314f 18%, #17375a 30%, #193753 35%, #122437 55%, #0d1626 100%);
+    }
+
+    .sun {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      right: 54px;
+      top: 52px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fff1a6, #ffd76d 60%, #ffb347 100%);
+      box-shadow: 0 0 0 8px rgba(255,215,109,0.08), 0 0 60px rgba(255,191,36,0.24);
+      transform: rotate(8deg);
+    }
+
+    .cloud, .cloud::before, .cloud::after {
+      position: absolute;
+      background: rgba(232, 244, 255, 0.88);
+      border-radius: 4px;
+      height: 18px;
+    }
+
+    .cloud { width: 90px; top: 86px; left: 58px; animation: floatCloud 22s linear infinite; }
+    .cloud::before { content: ""; width: 26px; left: 10px; top: -12px; }
+    .cloud::after { content: ""; width: 34px; right: 12px; top: -10px; }
+    .cloud.cloud-2 { width: 110px; top: 148px; left: 180px; transform: scale(0.9); animation-duration: 28s; animation-delay: -7s; opacity: 0.78; }
+    .cloud.cloud-3 { width: 76px; top: 58px; left: 310px; transform: scale(0.78); animation-duration: 18s; animation-delay: -4s; opacity: 0.86; }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(32px); }
+      100% { transform: translateX(0); }
+    }
+
+    .terrain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 156px;
+      background: linear-gradient(180deg, #3f7f35 0 28px, #6cb04d 28px 34px, #5e4a2a 34px 100%);
+    }
+
+    .terrain::before {
+      content: "";
+      position: absolute;
+      inset: 34px 0 auto 0;
+      height: 100%;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(0deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+      opacity: 0.28;
+    }
+
+    .staff-pedestal {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 150px;
+      z-index: 2;
+    }
+
+    .staff-pedestal::before {
+      content: "";
+      position: absolute;
+      left: 40px;
+      right: 40px;
+      bottom: 0;
+      height: 50px;
+      background: linear-gradient(180deg, #9aa8bb, #74849a);
+      clip-path: polygon(6% 100%, 0 24%, 100% 24%, 94% 100%);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.24);
+    }
+
+    .staff-pedestal::after {
+      content: "STAFF HQ";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 13px;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      color: #e6f2ff;
+      text-shadow: 0 0 16px rgba(255,255,255,0.22);
+    }
+
+    .skin {
+      position: absolute;
+      bottom: 44px;
+      width: 80px;
+      height: 118px;
+      filter: drop-shadow(0 16px 20px rgba(0,0,0,0.26));
+      transition: transform 0.3s ease;
+    }
+
+    .skin:hover { transform: translateY(-8px); }
+    .skin.left { left: 56px; }
+    .skin.right { right: 56px; }
+
+    .skin .head,
+    .skin .torso,
+    .skin .arm,
+    .skin .leg { position: absolute; }
+
+    .skin .head {
+      width: 42px;
+      height: 42px;
+      left: 19px;
+      top: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .skin.owner .head { background: linear-gradient(180deg, #7b4c2b 0 30%, #f0c49b 30% 100%); }
+    .skin.dev .head { background: linear-gradient(180deg, #2a2f39 0 30%, #deb289 30% 100%); }
+
+    .skin .head::before,
+    .skin .head::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      width: 7px;
+      height: 7px;
+      background: #111827;
+      border-radius: 2px;
+    }
+
+    .skin .head::before { left: 10px; }
+    .skin .head::after { right: 10px; }
+
+    .skin .torso {
+      width: 34px;
+      height: 40px;
+      left: 23px;
+      top: 42px;
+      border-radius: 6px;
+    }
+
+    .skin.owner .torso { background: linear-gradient(180deg, #0ea5e9, #2563eb 58%, #1e293b 58%, #1e293b 100%); }
+    .skin.dev .torso { background: linear-gradient(180deg, #7c3aed, #4338ca 58%, #111827 58%, #111827 100%); }
+
+    .skin .arm {
+      width: 14px;
+      height: 40px;
+      top: 44px;
+      border-radius: 5px;
+      background: #deb289;
+    }
+
+    .skin .arm.left-arm { left: 6px; }
+    .skin .arm.right-arm { right: 6px; }
+    .skin .leg {
+      width: 14px;
+      height: 34px;
+      top: 84px;
+      border-radius: 5px;
+    }
+
+    .skin.owner .leg { background: #1e40af; }
+    .skin.dev .leg { background: #312e81; }
+    .skin .leg.left-leg { left: 23px; }
+    .skin .leg.right-leg { right: 23px; }
+
+    .scene-labels {
+      position: absolute;
+      inset: auto 0 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      z-index: 3;
+    }
+
+    .scene-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(7,17,31,0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #dbeafe;
+      font-size: 0.88rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card-body {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .server-panel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-panel {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 108px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(8px);
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .mini-value {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.14rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .mini-desc {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-top: 18px;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .staff-card {
+      padding: 26px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+
+    .staff-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--line-bright);
+    }
+
+    .staff-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -10%;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(18px);
+    }
+
+    .staff-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.12);
+      background:
+        linear-gradient(135deg, rgba(96,165,250,0.18), rgba(34,211,238,0.14)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      box-shadow: 0 18px 28px rgba(0,0,0,0.24);
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+
+    .avatar::before,
+    .avatar::after { content: ""; position: absolute; }
+
+    .avatar.owner::before {
+      inset: 14px 16px 42px 16px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #7b4c2b 0 35%, #efc39c 35% 100%);
+      box-shadow: inset 0 -10px 0 rgba(255,255,255,0.08);
+    }
+
+    .avatar.owner::after {
+      left: 26px; right: 26px; bottom: 16px; height: 28px; border-radius: 8px;
+      background: linear-gradient(180deg, #0ea5e9, #1d4ed8);
+    }
+
+    .avatar.dev::before {
+      inset: 14px 16px 42px 16px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #2a2f39 0 35%, #deb289 35% 100%);
+      box-shadow: inset 0 -10px 0 rgba(255,255,255,0.08);
+    }
+
+    .avatar.dev::after {
+      left: 26px; right: 26px; bottom: 16px; height: 28px; border-radius: 8px;
+      background: linear-gradient(180deg, #7c3aed, #4338ca);
+    }
+
+    .staff-heading h3 { font-size: 1.8rem; letter-spacing: -0.04em; }
+
+    .role {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--line);
+      color: #d3e8fd;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .staff-card p {
+      color: var(--muted);
+      line-height: 1.82;
+      font-size: 0.98rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tiny-stat {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .tiny-stat strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .tiny-stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel h3 {
+      font-size: 1.45rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .info-item {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .info-item span {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 10px;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 7px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), rgba(255,255,255,0.12));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 22px 18px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 3px solid #08111d;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 0 20px rgba(34,211,238,0.3);
+    }
+
+    .timeline-item small {
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .cta-banner {
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      background:
+        radial-gradient(circle at top left, rgba(34,211,238,0.12), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(167,139,250,0.12), transparent 20%),
+        linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h3 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 10px;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 70ch;
+    }
+
+    footer { padding: 40px 0 70px; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .footer-box {
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+
+    .footer-box h4 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-box p,
+    .footer-box li,
+    .footer-box a {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .footer-box ul { display: grid; gap: 8px; list-style: none; }
+
+    .footer-bottom {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid, .split-section, .footer-grid { grid-template-columns: 1fr; }
+      .staff-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        height: auto;
+        min-height: var(--nav-h);
+        flex-wrap: wrap;
+        padding: 14px;
+      }
+
+      .mobile-toggle { display: inline-block; }
+
+      .nav {
+        order: 4;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.32s ease;
+      }
+
+      .topbar.open .nav {
+        max-height: 320px;
+        padding-top: 8px;
+      }
+
+      .nav-actions { margin-left: auto; }
+      .hero-stats, .server-panel, .stat-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 72px 0; }
+      .hero-copy, .hero-card, .panel, .cta-banner { border-radius: 24px; }
+      .hero-copy { padding: 24px; }
+      .brand-copy span { display: none; }
+      .nav-actions .btn-ghost { display: none; }
+      .scene { height: 320px; }
+      .skin { transform: scale(0.84); }
+      .skin.left { left: 28px; }
+      .skin.right { right: 28px; }
+      .scene-labels { gap: 10px; flex-wrap: wrap; padding-inline: 12px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+
+  <div class="topbar-wrap container">
+    <header class="topbar" id="topbar">
+      <a href="index.html" class="brand" aria-label="Jcrimzy's Civilization Experiment home">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <strong>Jcrimzy's Civilization Experiment</strong>
+          <span>Minecraft geopolitics, history, alliances, and worldbuilding</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html">Home Page</a>
+        <a href="staff.html" class="active">Staff Page</a>
+        <a href="events.html">Past Events</a>
+        <a href="rules.html">Rules</a>
+        <a href="lore.html">Lore</a>
+        <a href="apply.html">Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-ghost" href="#team">Team</a>
+        <a class="btn" href="apply.html">Join Now</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="dot"></span> Staff page</div>
+          <h1 class="hero-title"><span class="gradient-text">The people running the experiment</span></h1>
+          <div class="hero-actions">
+            <a href="#team" class="btn">Meet the Staff</a>
+            <a href="index.html" class="btn-soft">Back to Home</a>
+            <a href="apply.html" class="btn-ghost">Apply</a>
+          </div>
+
+          <div class="hero-stats">
+            <article class="hero-stat">
+              <strong>2 Core Staff</strong>
+              <span>A compact leadership setup with clear roles and direct responsibility.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Owner-Led</strong>
+              <span>The vision stays personal and recognizable instead of generic.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Dev-Backed</strong>
+              <span>Management and technical support are both covered.</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <div class="scene">
+            <div class="sun"></div>
+            <div class="cloud"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+
+            <div class="staff-pedestal">
+              <div class="skin owner left">
+                <div class="head"></div>
+                <div class="torso"></div>
+                <div class="arm left-arm"></div>
+                <div class="arm right-arm"></div>
+                <div class="leg left-leg"></div>
+                <div class="leg right-leg"></div>
+              </div>
+              <div class="skin dev right">
+                <div class="head"></div>
+                <div class="torso"></div>
+                <div class="arm left-arm"></div>
+                <div class="arm right-arm"></div>
+                <div class="leg left-leg"></div>
+                <div class="leg right-leg"></div>
+              </div>
+            </div>
+
+            <div class="scene-labels">
+              <span class="scene-chip">👑 Jcrimzy — Owner</span>
+              <span class="scene-chip">🛠️ Alphadarkman — Developer + Manager</span>
+            </div>
+
+            <div class="terrain"></div>
+          </div>
+
+          <div class="hero-card-body">
+            <div class="server-panel">
+              <article class="mini-panel">
+                <span class="mini-label">Leadership</span>
+                <strong class="mini-value">Jcrimzy</strong>
+                <span class="mini-desc">Owner and main figure behind the server’s direction, identity, and world vision.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Systems + Management</span>
+                <strong class="mini-value">Alphadarkman</strong>
+                <span class="mini-desc">Handles development and management support to keep things polished and stable.</span>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Staff roster</div>
+            <h2 class="title">Meet the server team</h2>
+          </div>
+        </div>
+
+        <div class="staff-grid">
+          <article class="staff-card reveal">
+            <div class="staff-top">
+              <div class="avatar owner"></div>
+              <div class="staff-heading">
+                <h3>Jcrimzy</h3>
+                <span class="role">Owner</span>
+              </div>
+            </div>
+            <p>
+              Jcrimzy is the owner and creative center of the Civilization Experiment. This role sets the overall direction of the server, its tone, its ambitions, and the type of experience the community is meant to have. The identity of the project starts here.
+            </p>
+            <div class="stat-row">
+              <div class="tiny-stat">
+                <strong>Vision</strong>
+                <span>Guides overall direction</span>
+              </div>
+              <div class="tiny-stat">
+                <strong>Authority</strong>
+                <span>Highest server role</span>
+              </div>
+              <div class="tiny-stat">
+                <strong>Presence</strong>
+                <span>Defines the experiment</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="staff-card reveal">
+            <div class="staff-top">
+              <div class="avatar dev"></div>
+              <div class="staff-heading">
+                <h3>Alphadarkman</h3>
+                <span class="role">Developer + Manager</span>
+              </div>
+            </div>
+            <p>
+              Alphadarkman supports the server through technical development and management. That includes building or maintaining systems, handling practical needs behind the scenes, and helping keep the experiment organized, functional, and ready for players.
+            </p>
+            <div class="stat-row">
+              <div class="tiny-stat">
+                <strong>Development</strong>
+                <span>Builds and supports systems</span>
+              </div>
+              <div class="tiny-stat">
+                <strong>Management</strong>
+                <span>Helps oversee operations</span>
+              </div>
+              <div class="tiny-stat">
+                <strong>Support</strong>
+                <span>Keeps things running smoothly</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-section">
+        <article class="panel reveal">
+          <div class="eyebrow"><span class="dot"></span> Server leadership</div>
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Clear leadership</strong>
+              <span>The owner is visible and central to the project’s public identity.</span>
+            </div>
+            <div class="info-item">
+              <strong>Technical support</strong>
+              <span>The development side is represented directly, which makes the server feel more serious and maintained.</span>
+            </div>
+            <div class="info-item">
+              <strong>Personal atmosphere</strong>
+              <span>A small team can feel more direct, recognizable, and community-centered.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="eyebrow"><span class="dot"></span>Next Pages</div>
+          <h3>Where to get more information next</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <small>Next page</small>
+              <h4>Past Events</h4>
+              <p>Show the wars, summits, betrayals, and major turning points that shaped the server’s history.</p>
+            </div>
+            <div class="timeline-item">
+              <small>Next page</small>
+              <h4>Rules</h4>
+              <p>Get clear expectations so the civilization experiment stays fun, fair, and readable.</p>
+            </div>
+            <div class="timeline-item">
+              <small>Next page</small>
+              <h4>Lore</h4>
+              <p>Expand the world with chronicles, records, legends, and historical storytelling.</p>
+            </div>
+            <div class="timeline-item">
+              <small>Next page</small>
+              <h4>Apply</h4>
+              <p>Turn interested visitors into actual players by giving them a place to join the experiment.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-box reveal">
+          <h4>Jcrimzy's Civilization Experiment</h4>
+          <p>This staff page uses the same premium visual identity as the home page so the whole website feels cohesive.</p>
+        </div>
+        <div class="footer-box reveal">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="staff.html">Staff Page</a></li>
+            <li><a href="events.html">Past Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-box reveal">
+          <h4>More Pages</h4>
+          <ul>
+            <li><a href="rules.html">Rules</a></li>
+            <li><a href="lore.html">Lore</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+        <div class="footer-box reveal">
+          <h4>Team Summary</h4>
+          <ul>
+            <li>Owner: Jcrimzy</li>
+            <li>Developer + Manager: Alphadarkman</li>
+            <li>Style: matched to homepage</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom reveal">
+        <span>© 2026 Jcrimzy's Civilization Experiment.</span>
+        <span>Staff page aligned with homepage styling.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    const mobileToggle = document.getElementById('mobileToggle');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = topbar.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

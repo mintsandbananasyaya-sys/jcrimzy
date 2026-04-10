@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rules | Jcrimzy's Civilization Experiment</title>
+  <meta name="description" content="Official server rules for Jcrimzy's Civilization Experiment." />
+  <style>
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0f172a;
+      --bg-3: #111827;
+      --text: #e5f3ff;
+      --muted: #9fb2c8;
+      --soft: #c9d9ea;
+      --line: rgba(148, 163, 184, 0.22);
+      --line-bright: rgba(147, 197, 253, 0.35);
+      --blue: #60a5fa;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --gold: #fbbf24;
+      --red: #f87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 25px 80px rgba(0, 0, 0, 0.45);
+      --radius-xl: 40px;
+      --container: 1220px;
+      --nav-h: 82px;
+      --grid: rgba(255, 255, 255, 0.035);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.11), transparent 20%),
+        radial-gradient(circle at 70% 70%, rgba(52, 211, 153, 0.08), transparent 18%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 35%, var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::before {
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      opacity: 0.6;
+    }
+
+    body::after {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.12), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(251, 191, 36, 0.06), transparent 24%),
+        radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.08), transparent 26%);
+      z-index: -3;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin-inline: auto;
+    }
+
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      padding-top: 12px;
+    }
+
+    .topbar {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(7,17,31,0.88), rgba(15,23,42,0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer { to { transform: translateX(100%); } }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      position: relative;
+      flex: 0 0 auto;
+      background:
+        linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(34, 211, 238, 0.14)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 12px 24px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after { content: ""; position: absolute; inset: 0; }
+
+    .brand-mark::before {
+      background:
+        linear-gradient(90deg, transparent 0 20%, rgba(255,255,255,0.1) 20% 24%, transparent 24% 100%),
+        linear-gradient(0deg, transparent 0 20%, rgba(255,255,255,0.08) 20% 24%, transparent 24% 100%),
+        linear-gradient(135deg, rgba(34,211,238,0.8), rgba(52,211,153,0.65));
+      clip-path: polygon(18% 18%, 82% 18%, 82% 82%, 18% 82%);
+      opacity: 0.9;
+    }
+
+    .brand-mark::after {
+      inset: auto 9px 9px 9px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.18);
+      filter: blur(4px);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #dce9f8;
+      font-size: 0.94rem;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: rgba(255,255,255,0.05);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 8px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .btn, .btn-ghost, .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 16px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      transition: 0.28s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04111f;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(34, 211, 238, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 36px rgba(34, 211, 238, 0.32);
+    }
+
+    .btn-ghost, .btn-soft {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover, .btn-soft:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-bright);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span,
+    .mobile-toggle::before,
+    .mobile-toggle::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      height: 2px;
+      border-radius: 999px;
+      background: white;
+      transition: 0.25s ease;
+    }
+
+    .mobile-toggle span { top: 22px; }
+    .mobile-toggle::before { top: 15px; }
+    .mobile-toggle::after { top: 29px; }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(40px);
+      opacity: 0.18;
+      z-index: -1;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .floating-orb.orb-1 {
+      width: 180px;
+      height: 180px;
+      background: var(--cyan);
+      top: 120px;
+      left: -50px;
+    }
+
+    .floating-orb.orb-2 {
+      width: 220px;
+      height: 220px;
+      background: var(--violet);
+      bottom: 120px;
+      right: -70px;
+      animation-duration: 18s;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-20px) translateX(0); }
+      to { transform: translateY(25px) translateX(18px); }
+    }
+
+    .section { position: relative; padding: 88px 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--line-bright);
+      background: rgba(15, 23, 42, 0.58);
+      border-radius: 999px;
+      color: #d7ebff;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--red));
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.7);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 26px;
+      align-items: stretch;
+      padding-top: 34px;
+    }
+
+    .hero-copy {
+      padding: 32px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)),
+        linear-gradient(135deg, rgba(96,165,250,0.08), rgba(34,211,238,0.05));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-copy::before,
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .hero-copy::before {
+      width: 260px;
+      height: 260px;
+      background: rgba(96,165,250,0.24);
+      top: -80px;
+      right: -50px;
+    }
+
+    .hero-copy::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(248,113,113,0.12);
+      bottom: -80px;
+      left: -40px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.9rem, 7vw, 5.7rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+      margin-top: 18px;
+      max-width: 10ch;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fffaf0 0%, #fef3c7 28%, #fca5a5 64%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.04rem;
+      max-width: 66ch;
+      margin-top: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-stat strong { font-size: 1.3rem; letter-spacing: -0.04em; }
+    .hero-stat span { color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(248,113,113,0.12), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(167,139,250,0.12), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scene {
+      position: relative;
+      height: 430px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #251f3d 0%, #1b2445 24%, #16263f 46%, #111827 100%);
+    }
+
+    .moon {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      right: 52px;
+      top: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff1a6, #ffd76d 60%, #ffb347 100%);
+      box-shadow: 0 0 0 8px rgba(255,215,109,0.08), 0 0 60px rgba(255,191,36,0.24);
+      transform: rotate(8deg);
+    }
+
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 0 12px rgba(255,255,255,0.5);
+      animation: twinkle 2.8s ease-in-out infinite alternate;
+    }
+
+    .star.s1 { left: 12%; top: 18%; }
+    .star.s2 { left: 24%; top: 12%; animation-delay: .6s; }
+    .star.s3 { left: 32%; top: 28%; animation-delay: 1.1s; }
+    .star.s4 { left: 58%; top: 16%; animation-delay: .4s; }
+    .star.s5 { left: 68%; top: 24%; animation-delay: 1.3s; }
+    .star.s6 { left: 80%; top: 18%; animation-delay: .8s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.35; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    .pillars {
+      position: absolute;
+      left: 50%;
+      bottom: 82px;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 220px;
+      z-index: 2;
+    }
+
+    .pillar {
+      position: absolute;
+      bottom: 0;
+      width: 54px;
+      background: linear-gradient(180deg, #94a3b8, #64748b);
+      border-radius: 14px 14px 8px 8px;
+      box-shadow: 0 16px 24px rgba(0,0,0,0.24);
+    }
+
+    .pillar::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: -14px;
+      height: 16px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+    }
+
+    .pillar.p1 { left: 12px; height: 170px; }
+    .pillar.p2 { left: 82px; height: 190px; }
+    .pillar.p3 { left: 152px; height: 160px; }
+    .pillar.p4 { left: 222px; height: 198px; }
+    .pillar.p5 { left: 292px; height: 176px; }
+
+    .rule-banner {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 92px;
+      width: 240px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      text-align: center;
+      background: rgba(7,17,31,0.58);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fdf2f8;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      backdrop-filter: blur(10px);
+      z-index: 3;
+    }
+
+    .terrain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 156px;
+      background: linear-gradient(180deg, #3f7f35 0 28px, #6cb04d 28px 34px, #5e4a2a 34px 100%);
+    }
+
+    .terrain::before {
+      content: "";
+      position: absolute;
+      inset: 34px 0 auto 0;
+      height: 100%;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(0deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+      opacity: 0.28;
+    }
+
+    .warning-row {
+      position: absolute;
+      inset: auto 0 18px 0;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      z-index: 3;
+      flex-wrap: wrap;
+      padding-inline: 16px;
+    }
+
+    .warning-chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(7,17,31,0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #dbeafe;
+      font-size: 0.88rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card-body {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-panel {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      min-height: 108px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -20px -20px auto;
+      width: 90px;
+      height: 90px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(8px);
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .mini-value {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .mini-desc {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-top: 18px;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .rules-card {
+      padding: 26px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rules-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -10%;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      filter: blur(18px);
+    }
+
+    .rules-card h3 {
+      font-size: 1.4rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      list-style: none;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 14px 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      line-height: 1.7;
+      color: var(--soft);
+    }
+
+    .rule-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(248,113,113,0.18), rgba(251,191,36,0.18));
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff6db;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel h3 {
+      font-size: 1.5rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      line-height: 1.82;
+      margin-bottom: 16px;
+    }
+
+    .discord-card {
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(88,101,242,0.14), rgba(88,101,242,0.06));
+      border: 1px solid rgba(88,101,242,0.22);
+      margin-top: 18px;
+    }
+
+    .discord-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .discord-card p {
+      margin: 0;
+      color: #d8e4ff;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .highlight-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .highlight-box span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .cta-banner {
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      background:
+        radial-gradient(circle at top left, rgba(34,211,238,0.12), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(248,113,113,0.12), transparent 20%),
+        linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h3 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 10px;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 70ch;
+    }
+
+    footer { padding: 40px 0 70px; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .footer-box {
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+
+    .footer-box h4 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-box p,
+    .footer-box li,
+    .footer-box a {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .footer-box ul { display: grid; gap: 8px; list-style: none; }
+
+    .footer-bottom {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid, .split-section, .footer-grid { grid-template-columns: 1fr; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .highlight-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        height: auto;
+        min-height: var(--nav-h);
+        flex-wrap: wrap;
+        padding: 14px;
+      }
+
+      .mobile-toggle { display: inline-block; }
+
+      .nav {
+        order: 4;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.32s ease;
+      }
+
+      .topbar.open .nav {
+        max-height: 320px;
+        padding-top: 8px;
+      }
+
+      .nav-actions { margin-left: auto; }
+      .hero-stats, .panel-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 72px 0; }
+      .hero-copy, .hero-card, .panel, .rules-card, .cta-banner { border-radius: 24px; }
+      .hero-copy { padding: 24px; }
+      .brand-copy span { display: none; }
+      .nav-actions .btn-ghost { display: none; }
+      .scene { height: 360px; }
+      .pillars { transform: translateX(-50%) scale(0.84); }
+      .warning-row { gap: 10px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+
+  <div class="topbar-wrap container">
+    <header class="topbar" id="topbar">
+      <a href="index.html" class="brand" aria-label="Jcrimzy's Civilization Experiment home">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-copy">
+          <strong>Jcrimzy's Civilization Experiment</strong>
+          <span>Minecraft geopolitics, history, alliances, and worldbuilding</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="index.html">Home Page</a>
+        <a href="staff.html">Staff Page</a>
+        <a href="events.html">Past Events</a>
+        <a href="rules.html" class="active">Rules</a>
+        <a href="lore.html">Lore</a>
+        <a href="apply.html">Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-ghost" href="#rulebook">Rulebook</a>
+        <a class="btn" href="apply.html">Join Now</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="dot"></span> Official rules</div>
+          <h1 class="hero-title"><span class="gradient-text">Jcrimzys | Rules</span></h1>
+          <p class="hero-desc">
+            Respect the server, respect other people, and keep the experiment fun. These are the official rules currently in effect.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#rulebook" class="btn">Read Rules</a>
+            <a href="apply.html" class="btn-soft">Apply</a>
+            <a href="index.html" class="btn-ghost">Back Home</a>
+          </div>
+
+          <div class="hero-stats">
+            <article class="hero-stat">
+              <strong>Respect First</strong>
+              <span>Harassment, bullying, racism, and sexism are not allowed.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Fair Play</strong>
+              <span>Hacking, cracking, and account selling are forbidden.</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Clean Community</strong>
+              <span>NSFW images, spam, and advertisements are not allowed.</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <div class="scene">
+            <div class="moon"></div>
+            <div class="star s1"></div>
+            <div class="star s2"></div>
+            <div class="star s3"></div>
+            <div class="star s4"></div>
+            <div class="star s5"></div>
+            <div class="star s6"></div>
+
+            <div class="rule-banner">SERVER RULEBOOK</div>
+
+            <div class="pillars">
+              <div class="pillar p1"></div>
+              <div class="pillar p2"></div>
+              <div class="pillar p3"></div>
+              <div class="pillar p4"></div>
+              <div class="pillar p5"></div>
+            </div>
+
+            <div class="warning-row">
+              <span class="warning-chip">⚠️ No hacking</span>
+              <span class="warning-chip">⚠️ No bullying</span>
+              <span class="warning-chip">⚠️ No NSFW images</span>
+            </div>
+
+            <div class="terrain"></div>
+          </div>
+
+          <div class="hero-card-body">
+            <div class="panel-grid">
+              <article class="mini-panel">
+                <span class="mini-label">Advertising</span>
+                <strong class="mini-value">Not allowed</strong>
+                <span class="mini-desc">Do not promote outside servers, projects, or unrelated content.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Discord ToS</span>
+                <strong class="mini-value">Must be followed</strong>
+                <span class="mini-desc">Everyone must abide by Discord’s Terms of Service.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Language</span>
+                <strong class="mini-value">Swearing allowed</strong>
+                <span class="mini-desc">Swearing is allowed, but harassment and hateful behavior are not.</span>
+              </article>
+              <article class="mini-panel">
+                <span class="mini-label">Dark humour</span>
+                <strong class="mini-value">Not allowed</strong>
+                <span class="mini-desc">Keep the environment respectful and avoid edgy or harmful humor.</span>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="rulebook">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Rulebook</div>
+            <h2 class="title">Official server rules</h2>
+            <p class="subtitle">All players are expected to follow these rules at all times.</p>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rules-card reveal">
+            <h3>Community Conduct</h3>
+            <ul class="rule-list">
+              <li class="rule-item"><span class="rule-badge">01</span><span>No spamming</span></li>
+              <li class="rule-item"><span class="rule-badge">02</span><span>No trolling other users</span></li>
+              <li class="rule-item"><span class="rule-badge">03</span><span>Do not bully or harm people</span></li>
+              <li class="rule-item"><span class="rule-badge">04</span><span>No racism or sexism is permitted</span></li>
+              <li class="rule-item"><span class="rule-badge">05</span><span>No dark humour</span></li>
+              <li class="rule-item"><span class="rule-badge">06</span><span>People are allowed to swear</span></li>
+            </ul>
+          </article>
+
+          <article class="rules-card reveal">
+            <h3>Server Safety</h3>
+            <ul class="rule-list">
+              <li class="rule-item"><span class="rule-badge">07</span><span>Do not advertise</span></li>
+              <li class="rule-item"><span class="rule-badge">08</span><span>You must abide by Discord ToS</span></li>
+              <li class="rule-item"><span class="rule-badge">09</span><span>No hacking</span></li>
+              <li class="rule-item"><span class="rule-badge">10</span><span>No account selling or cracking</span></li>
+              <li class="rule-item"><span class="rule-badge">11</span><span>People are not allowed to post NSFW images</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-section">
+        <article class="panel reveal">
+          <div class="eyebrow"><span class="dot"></span> Discord</div>
+          <h3>Platform rules still apply</h3>
+          <p>All server members must follow Discord’s Terms of Service while using the community. Breaking platform rules is still a rule violation here.</p>
+          <div class="discord-card">
+            <h4>Discord ToS</h4>
+            <p>You must abide by Discord ToS.</p>
+          </div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="eyebrow"><span class="dot"></span> Quick highlights</div>
+          <h3>Important reminders</h3>
+          <div class="highlight-grid">
+            <div class="highlight-box">
+              <strong>No Hate</strong>
+              <span>Racism and sexism are not permitted.</span>
+            </div>
+            <div class="highlight-box">
+              <strong>No Exploits</strong>
+              <span>Hacking and cracking are forbidden.</span>
+            </div>
+            <div class="highlight-box">
+              <strong>No NSFW</strong>
+              <span>Do not post NSFW images.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Before you join</div>
+            <h3>Know the rules and keep the server enjoyable</h3>
+            <p>Read everything carefully before participating in the community.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="apply.html" class="btn">Apply Now</a>
+            <a href="index.html" class="btn-ghost">Back Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-box reveal">
+          <h4>Jcrimzy's Civilization Experiment</h4>
+          <p>Official rule page for the server community.</p>
+        </div>
+        <div class="footer-box reveal">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home Page</a></li>
+            <li><a href="staff.html">Staff Page</a></li>
+            <li><a href="events.html">Past Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-box reveal">
+          <h4>More Pages</h4>
+          <ul>
+            <li><a href="rules.html">Rules</a></li>
+            <li><a href="lore.html">Lore</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+        <div class="footer-box reveal">
+          <h4>Core Rules</h4>
+          <ul>
+            <li>No hacking</li>
+            <li>No bullying</li>
+            <li>No advertising</li>
+            <li>No NSFW images</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom reveal">
+        <span>© 2026 Jcrimzy's Civilization Experiment.</span>
+        <span>Official server rules.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    const mobileToggle = document.getElementById('mobileToggle');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = topbar.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
